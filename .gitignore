@@ -1,1 +1,11 @@
-EXPERIMENTS
+# 忽略实验照片、视频
+
+EXPERIMENTS/PHENOMENA/
+
+# 忽略未完成的装置设计
+
+EXPERIMENTS/SETUPBUILDING/
+
+# 忽略未整理的模拟图表
+
+THEORIES/SIMULATIONS/sweep*
