@@ -1,0 +1,10 @@
+w0 auto-select: mode=auto, target=2, interval=[21.9375, 23.3125] -> w0=22.62500
+inputs: {'mu': 0.75, 'muS': 1.0, 'showNeg': True}
+given -> skipped varying-value figures: ['02_mu_m.png']
+kR/I = 5500.0 s^-2 (kR = 0.0458333, I = 8.33333e-06) ; I/(m*l^2) = 0.3333
+theta_stop = 0.92730, theta0 = 1.02382, view = [0.9738, 1.6208]
+dot(theta)_{t=0} = 22.6250  ->  C = 5584.261364
+v0 = 0.9500 m/s ; view-limited v0* = 0.98057 m/s, g_min = 0.03227 m/s
+physical window = [0.6387, 1.3124] ; intersections in view = 2
+mu_m=0.75, mu_s=1.00 (slope-field mu in [-mu_s,mu_s]) ; theta_c=1.00292, theta_f=1.06298 (tangency=True), theta_+'=1.30686, dot(theta)|_tf=21.7439
+11 figures + params.json  ->  E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python版交付包\theta_sweep_python\sweep_mu_0.75_muS_1_neg

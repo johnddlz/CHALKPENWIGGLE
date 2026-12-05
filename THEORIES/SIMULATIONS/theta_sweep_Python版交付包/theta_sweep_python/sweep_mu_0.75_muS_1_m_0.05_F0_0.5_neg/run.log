@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python版交付包\theta_sweep_python\ts_gui_backend.py", line 88, in run
+    theta_sweep.main()
+    ~~~~~~~~~~~~~~~~^^
+  File "E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python版交付包\theta_sweep_python\theta_sweep.py", line 1947, in main
+    used, meta0, _ = autoW0(p)
+                     ~~~~~~^^^
+  File "E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python版交付包\theta_sweep_python\theta_sweep.py", line 1738, in autoW0
+    info = w0ScanInfo(p)
+  File "E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python版交付包\theta_sweep_python\theta_sweep.py", line 1707, in w0ScanInfo
+    cr = crossings(th, uw, p, *xl0)
+  File "E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python版交付包\theta_sweep_python\theta_sweep.py", line 968, in crossings
+    d = u - r
+        ~~^~~
+ValueError: operands could not be broadcast together with shapes (14026,) (27999,) 
+运行失败: ValueError: operands could not be broadcast together with shapes (14026,) (27999,) 

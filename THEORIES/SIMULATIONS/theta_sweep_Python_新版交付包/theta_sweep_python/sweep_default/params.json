@@ -1,0 +1,236 @@
+{
+  "inputs": {},
+  "start_mode": "auto",
+  "initial_w0": 20.0,
+  "plot_parameters": {
+    "mu": 0.4,
+    "muS": 0.6,
+    "m": 0.01,
+    "l": 0.05,
+    "I": 8.333333333333335e-06,
+    "kR": 0.045833333333333344,
+    "F0": 0.25,
+    "w0": 20.0,
+    "v0": 0.95,
+    "th0": 1.2473659062493865,
+    "showNeg": false,
+    "centerView": false,
+    "thStart": -1.6,
+    "thEnd": 5.0,
+    "N": 14000
+  },
+  "given_params": [],
+  "scan_rule": "given params -> no varying-value figure; all others (including w0) get multi-curve scans",
+  "skipped_scan_figures": [],
+  "effective_params": {
+    "mu": 0.4,
+    "muS": 0.6,
+    "m": 0.01,
+    "l": 0.05,
+    "I": 8.333333333333335e-06,
+    "kR": 0.045833333333333344,
+    "F0": 0.25,
+    "th0": 1.2473659062493865,
+    "w0": 20.0,
+    "v0": 0.95
+  },
+  "w0_rule": "Phi2 / Phi1-prime start -> sqrt(Phi2(theta0)); otherwise explicit w0 -> given; all defaults -> 20; other numeric inputs without w0 -> midpoint of 2-intersection w0 interval (else 1-intersection interval, else fallback 20)",
+  "w0_selection": {
+    "mode": "default",
+    "target_crossings": 2,
+    "interval": [
+      19.9375,
+      20.75
+    ],
+    "chosen": 20.0,
+    "scan_max": 50.0,
+    "scan_n": 801,
+    "fallback": 20.0,
+    "applied": false
+  },
+  "w0_crossings_figure": "20_crossings_w0.png",
+  "mu_m": 0.4,
+  "mu_s": 0.6,
+  "phi1": "u(theta) solved from (theta0,w0) with mu_m",
+  "phi2": "(v0/l)^2*csc(theta)^2",
+  "phi1_prime": "same ODE with mu_m, integrated from the release or initial point",
+  "theta_c": 1.252876,
+  "theta_f": 1.282888,
+  "theta_f_found": true,
+  "theta_c_found": true,
+  "theta_plus_prime": 1.541566,
+  "dot_theta_at_tf": 19.815613,
+  "slope_field_equation": "du/dtheta = -(2*I2/I1*u+ 2*kR*(theta-theta_alpha)/I1)",
+  "slope_field_mu_range": [
+    -0.6,
+    0.6
+  ],
+  "slope_field_mu_note": "symmetric about 0; theta_f/tangency still uses the +mu_s branch; Phi1/Phi1' still use mu_m",
+  "slope_field_shape": "two opposite circular sectors (bowtie) per sample point, common centre, equal radius, angle spanned continuously by mu in [-mu_s,mu_s]",
+  "slope_field_region": "baseline and zooms: energy and both phase branches",
+  "slope_field_cmap": "yellow-blue",
+  "slope_field_curve_coloring": "smallest admissible tangent parameter",
+  "solid_segments": {
+    "phi1": [
+      1.2473659062493865,
+      1.252875927993424
+    ],
+    "phi2": [
+      1.252875927993424,
+      1.2828879771052342
+    ],
+    "phi1_prime": [
+      1.2828879771052342,
+      1.5415660367790764
+    ]
+  },
+  "slope_field_figures": [
+    "01_baseline_energy.png",
+    "01_baseline_phase.png",
+    "zoom_phi1_energy.png",
+    "zoom_phi1_phase.png",
+    "zoom_phi2_energy.png",
+    "zoom_phi2_phase.png",
+    "zoom_phi1_prime_energy.png",
+    "zoom_phi1_prime_phase.png",
+    "zoom_theta_c_energy.png",
+    "zoom_theta_c_phase.png",
+    "zoom_theta_f_energy.png",
+    "zoom_theta_f_phase.png",
+    "19_slope_field.png"
+  ],
+  "scan_figures_have_slope_field": false,
+  "view_right_rule": "max(viewEnd, theta_plus_prime) + pad; no truncation at the zero, y-axis never rescaled",
+  "view_right_extended": true,
+  "kR_over_I": 5500.0,
+  "omega2_default": 5500.0,
+  "I_over_m_l2": 0.33333333333333337,
+  "theta0_default_rule": "theta_stop + 0.15*(pi/2 - theta_stop)",
+  "show_negative_branch": true,
+  "at_pi2": false,
+  "C": 4363.636363636363,
+  "theta_stop": 1.1902899496825317,
+  "theta0": 1.2473659062493865,
+  "view_mode": "default",
+  "view_center": null,
+  "view_radius": null,
+  "view_window": [
+    1.197366,
+    1.651566
+  ],
+  "view_end": 1.570796,
+  "view_end_label": "pi/2",
+  "view_end_rule": "theta0>pi/2 -> view [theta0,pi]; otherwise [theta0,pi/2]",
+  "v0_m_per_s": 0.95,
+  "v0_scan_m_per_s": [
+    0.38,
+    0.57,
+    0.76,
+    0.95,
+    1.235
+  ],
+  "v0_critical_m_per_s": 0.953108,
+  "v0_min_in_view_m_per_s": 0.034938,
+  "theta_at_critical": 1.273636,
+  "crossings_baseline": [
+    [
+      1.25288,
+      400.09473
+    ],
+    [
+      1.29405,
+      390.12397
+    ]
+  ],
+  "ref_u": "(v0/l)^2*csc(theta)^2",
+  "scans": {
+    "mu": [
+      0.28,
+      0.34,
+      0.4,
+      0.46,
+      0.52
+    ],
+    "F0": [
+      0.125,
+      0.1875,
+      0.25,
+      0.3125,
+      0.375
+    ],
+    "th0": [
+      1.20229,
+      1.20237,
+      1.24737,
+      1.29237,
+      1.33737
+    ],
+    "kR": [
+      0.0320833,
+      0.0389583,
+      0.0458333,
+      0.055,
+      0.06875
+    ],
+    "I": [
+      3.33333e-06,
+      5.83333e-06,
+      8.33333e-06,
+      1.25e-05,
+      1.83333e-05
+    ],
+    "v0": [
+      0.38,
+      0.57,
+      0.76,
+      0.95,
+      1.235
+    ],
+    "w0": [
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0
+    ]
+  },
+  "physical_window": [
+    0.9217,
+    1.542
+  ],
+  "all_windows": [
+    [
+      0.9217,
+      1.542
+    ]
+  ],
+  "outputs": [
+    "01_baseline_energy.png",
+    "01_baseline_phase.png",
+    "zoom_phi1_energy.png",
+    "zoom_phi1_phase.png",
+    "zoom_phi2_energy.png",
+    "zoom_phi2_phase.png",
+    "zoom_phi1_prime_energy.png",
+    "zoom_phi1_prime_phase.png",
+    "zoom_theta_c_energy.png",
+    "zoom_theta_c_phase.png",
+    "zoom_theta_f_energy.png",
+    "zoom_theta_f_phase.png",
+    "02_mu_m_energy.png",
+    "02_mu_m_phase.png",
+    "03_F0_energy.png",
+    "03_F0_phase.png",
+    "04_theta0_energy.png",
+    "04_theta0_phase.png",
+    "09_w0_energy.png",
+    "09_w0_phase.png",
+    "05_kR_I_energy.png",
+    "05_kR_I_phase.png",
+    "06_summary.png",
+    "07_difference.png",
+    "08_v0.png",
+    "20_crossings_w0.png",
+    "19_slope_field.png"
+  ]
+}

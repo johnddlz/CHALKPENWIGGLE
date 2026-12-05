@@ -1,45 +1,49 @@
 # 运行时输入参数，自动生成聚焦 $[\theta_0,\pi/2]$（或 $[\theta_0,\pi]$）的扫描图集
 
-`theta_sweep` 是一个可运行的小工具：**运行时可以给出任意多个参数**
-（$\mu_m,\ \mu_s,\ m,\ l,\ I,\ k_R,\ \omega_2,\ F_0,\ \theta_0,\ w_0,\ v_0$，其中 $\omega_2=k_R/I$），未给出的量一律用默认值。
-它解出 $\dot\theta^2(\theta)$ 与 $\dot\theta(\theta)$，把三条运动曲线
-$\Phi_1,\Phi_2,{\Phi_1}'$ 按实线/虚线分段并列绘制，并在 `baseline` 上、整个 $\theta>\theta_0$
-平面叠加由微分方程直接给出的**对称双圆扇形（蝴蝶结）斜率场**（第 1 节）；另出一张差值图、对各参数逐一扫描，
-一张 `19_slope_field.png` 斜率场说明图，以及一张 `20_crossings_w0.png`（交点 $\theta_\times$ 随 $w_0$ 变化的轨迹图）。
-全默认时共输出 **11 幅图**（加 `--show-neg` 时 12 幅）与一份 `params.json`，其中含
-$\dot\theta^2(\theta)$ 随 $w_0$ 变化的 `09_w0.png`；有输入时按第 2 节规则减少，
-实际文件以 `params.json` 的 `outputs` 为准。
-此外另有**独立的 `theta_f2.m`**，专门绘制 $f_2(\theta)=2k_R/K(\theta)$ 随 $\theta$ 的
+`theta_sweep` 是一个可运行的小工具：**运行时可以给出任意多个参数**  
+（$\mu_m,\ \mu_s,\ m,\ l,\ I,\ k_R,\ \omega_2,\ F_0,\ \theta_0,\ w_0,\ v_0$，其中 $\omega_2=k_R/I$），未给出的量一律用默认值。  
+它解出 $\dot\theta^2(\theta)$ 与 $\dot\theta(\theta)$，把三条运动曲线  
+$\Phi_1,\Phi_2,{\Phi_1}'$ 按实线/虚线分段并列绘制，并在 `baseline` 上、整个 $\theta>\theta_0$  
+平面叠加由微分方程直接给出的**对称双圆扇形（蝴蝶结）斜率场**（第 1 节）；另出一张差值图、对各参数逐一扫描，  
+一张 `19_slope_field.png` 斜率场说明图，以及一张 `20_crossings_w0.png`（交点 $\theta_\times$ 随 $w_0$ 变化的轨迹图）。  
+全默认时共输出 **11 幅图**（加 `--show-neg` 时 12 幅）与一份 `params.json`，其中含  
+$\dot\theta^2(\theta)$ 随 $w_0$ 变化的 `09_w0.png`；有输入时按第 2 节规则减少，  
+实际文件以 `params.json` 的 `outputs` 为准。  
+此外另有**独立的 `theta_f2.m`**，专门绘制 $f_2(\theta)=2k_R/K(\theta)$ 随 $\theta$ 的  
 变化曲线（9 张分图，第 1 节与第 7.3 节）。
 
-**核心视角**：所有以 $\theta$ 为横轴的图都聚焦在 $[\theta_0,\pi/2]$（左右各留 0.05 rad 余量），
-横轴与纵轴上下限都只按这一段定标；$\dot\theta$ 只画正支。
-**若显式输入 $\theta_0>\pi/2$，主视窗自动切换为 $[\theta_0,\pi]$**（第 1 节末），
-默认值、方程、扫描规则与目录命名全部不变，只把右端点由 $\pi/2$ 改为 $\pi$。
-另有**专门的 `--at-pi2` / `'atPi2',true`**：令 $\theta_0$ 精确取 $\pi/2$，
-主视窗改为以 $\pi/2$ 为中心、半径 $\pi/2-\theta_{stop}$ 的
+**核心视角**：所有以 $\theta$ 为横轴的图都聚焦在 $[\theta_0,\pi/2]$（左右各留 0.05 rad 余量），  
+横轴与纵轴上下限都只按这一段定标；$\dot\theta$ 只画正支。  
+**若显式输入 $\theta_0>\pi/2$，主视窗自动切换为 $[\theta_0,\pi]$**（第 1 节末），  
+默认值、方程、扫描规则与目录命名全部不变，只把右端点由 $\pi/2$ 改为 $\pi$。  
+另有**专门的 `--at-pi2` / `'atPi2',true`**：令 $\theta_0$ 精确取 $\pi/2$，  
+主视窗改为以 $\pi/2$ 为中心、半径 $\pi/2-\theta_{stop}$ 的  
 $[\theta_{stop},\ \pi-\theta_{stop}]$（第 1 节末）。
 
 - $v_0$ = 手持粉笔与黑板的相对速度，默认 $0.95\ \mathrm{m/s}$
-- $F_0$ 默认 $0.25\ \mathrm{N}$，$w_0=20\ \mathrm{rad/s}$；$\theta_0$ 默认取 $\theta_{stop}+0.15(\pi/2-\theta_{stop})=1.24737$ rad
+- $F_0$ 默认 $0.25\ \mathrm{N}$，$w_0=20\ \mathrm{rad/s}$；$\theta_0$ 默认取 $\theta_{stop}+0.15(\pi/2-\theta_{stop})=1.24737$ rad  
   —— 这组值使默认下 $\Phi_1$ 与 $\Phi_2$ 在视窗内**恰有 2 个交点**（$\theta_c=1.25288>\theta_0$，$\Phi_1$ 实线分段不退化）
-- Python 版 `theta_sweep.py`（`scipy` + `matplotlib`，本仓库的图由它生成）
+- Python 版 `theta_sweep.py`（`numpy` + `scipy` + `matplotlib`，本仓库的图由它生成）
+- Python 版 `theta_f2.py`（独立脚本，$f_2=2k_R/K$ 的 9 张分图，复用主程序的数学函数与默认基准）
 - MATLAB 版 `theta_sweep.m`（自包含，R2016b+，名称-值对输入）
-- MATLAB 版 `theta_f2.m`（独立脚本，$f_2=2k_R/K$ 的 9 张分图，全默认 `f2_default/`）
+- MATLAB 版 `theta_f2.m`（独立脚本，同上 9 张分图，全默认 `f2_default/`）
+- **纯 Python 图形界面交付包** `theta_sweep_Python版交付包.zip`：解压得 `theta_sweep_python/`，  
+  内含 tkinter 三窗口界面、一键启动脚本与 PyInstaller 打包脚本，可生成 Windows `.exe`，  
+  **完全不需要 MATLAB**（依赖安装与生成命令见 `安装依赖与生成EXE.md`，结构见第 9.2 节）
 - **实测参数区间**：$k_R/I=5500\ \mathrm{s^{-2}}$，$I$ 默认取 $\frac13ml^2$ 但仍独立取值（修改方法见第 2 节末）
 - 两版算法一致：同一套 ODE、同一组默认值、同一套扫描族
-- **本版取消 $f_1$ 诊断图**：原 `10_f1_baseline.png` 与 `11`…`18` 共 9 张分图不再生成，
+- **本版取消 $f_1$ 诊断图**：原 `10_f1_baseline.png` 与 `11`…`18` 共 9 张分图不再生成，  
   也不再输出任何 `f1_*` 元数据（编号缺号不重排）；`theta_f2.m` 画的 $f_2$ 不受影响
-- **默认 $w_0$ 的智能选择**：显式输入 $w_0$ 用输入值；全默认（或只给 `--at-pi2` / `--show-neg` 等开关）用 20；
-  输入其它数值参数却未输入 $w_0$ 时，先按当前 $v_0,l$ 扫描使 $\Phi_1\cap\Phi_2$ 有
-  2 个交点的 $w_0$ 区间（无则取 1 交点区间，连 1 交点都没有仍回退 20），取该区间中点
+- **默认 $w_0$ 的智能选择**：显式输入 $w_0$ 用输入值；全默认（或只给 `--at-pi2` / `--show-neg` 等开关）用 20；  
+  输入其它数值参数却未输入 $w_0$ 时，先按当前 $v_0,l$ 扫描使 $\Phi_1\cap\Phi_2$ 有  
+  2 个交点的 $w_0$ 区间（无则取 1 交点区间，连 1 交点都没有仍回退 20），取该区间中点  
   作为有效 $w_0$ 带入 `baseline` 及后续全部图像（第 1、2 节）
-- **曲线上彩色扇形恰好可分辨**：`baseline` 高亮段的彩色扇形按该段屏幕像素长度自适应
-  直径与间距（中心距 $=1.20\times$ 直径），彼此分离、互不重叠；颜色用全程饱和的
-  蓝$\to$紫$\to$红（不再用中点为白的 `coolwarm`），另铺深色整体扇形填住细分楔形间的缝；
+- **曲线上彩色扇形恰好可分辨**：`baseline` 高亮段的彩色扇形按该段屏幕像素长度自适应  
+  直径与间距（中心距 $=1.20\times$ 直径），彼此分离、互不重叠；颜色用全程饱和的  
+  蓝$\to$紫$\to$红（不再用中点为白的 `coolwarm`），另铺深色整体扇形填住细分楔形间的缝；  
   仅在 $\theta_f$ 画一条相切短线（加粗 + 白描边 + 最上层，长度为扇形半径的一半）
 - 输出目录按**实际输入的参数**自动命名（全默认 `sweep_default/`；只给 `--mu 0.55` → `sweep_mu_0.55/`）
-- **扫描图按输入过滤**：有输入值的物理量不再画"随其值变化"的图；未输入的量（含 $w_0$）一律照常出多曲线图
+- **扫描图按输入过滤**：有输入值的物理量不再画"随其值变化"的图；未输入的量（含 $w_0$）一律照常出多曲线图  
   （`09_w0.png`，规则见第 2 节）；`20_crossings_w0.png` 只在未输入 $w_0$ 时生成
 
 ---
@@ -65,6 +69,8 @@ $$
 $$
 \dot\theta^2_{\rm ref}(\theta)=\frac{v_0^2}{l^2}\csc^2\theta,
 \qquad
+|  |  |
+| --- | --- |
 \dot\theta_{\rm ref}=\frac{v_0}{l}\left|\csc\theta\right|
 $$
 
@@ -135,13 +141,13 @@ $\sin\theta\approx1$、$\csc^2$ 有界，因此什么都不用做；扩展视窗
 - 参考曲线（`drawRef`）继续只画落在框内的段，超出纵轴上限的部分自动断开；
 - **差值图**额外把 $u_{\rm ref}>1.02\,y_{\max}$ 的点置 `NaN`：否则 $\pi$ 附近  
   $\csc^2$ 可达 $10^{10}\!\sim\!10^{12}$，会把 `07` 的纵轴整个拉爆。  
-  由于框外段被省略，`07` 的 (b)(c)(d) 右侧留白，(b) 里加了一行说明文字；  
-  |  |  |  |  
-  | --- | --- | --- |
+  由于框外段被省略，`07` 的 (b)(c)(d) 右侧留白，(b) 里加了一行说明文字；
+  |   |   |   |
+  | - | - | - |
 - `08` 的"整条参考曲线在框外"阈值改用视窗内 $\max|\sin\theta|$ 修正  
-  （默认视窗该系数为 1，与原式完全一致）；  
-  |  |  |  |  
-  | --- | --- | --- |
+  （默认视窗该系数为 1，与原式完全一致）；
+  |   |   |   |
+  | - | - | - |
 - 交点判据 $v_0\in[g_{\min},v_0^*]$ 不变，但 $g=l\sqrt u|\sin\theta|$ 在 $\pi$ 处  
   趋于 0，故 $g_{\min}\approx0$、$v_0^*$ 变小。
 
@@ -159,9 +165,9 @@ theta_sweep(20,'th0',2.2)             # MATLAB
 theta_f2('th0',2.2)                   # -> f2_th0_2.2/
 ```
 
-以 $\theta_0=2.2$ 为例：`view_end` 为 $\pi=3.141593$，视窗按
-$\theta_+'$ 与右端余量扩展到约 $3.33$；因 $\theta_0$ 被输入且未给 $w_0$，
-还会按第 1 节触发智能 $w_0$ 选择（该组合只有 1 交点区间，取其中点 $w_0=36.5$）。
+以 $\theta_0=2.2$ 为例：`view_end` 为 $\pi=3.141593$，视窗按  
+$\theta_+'$ 与右端余量扩展到约 $3.33$；因 $\theta_0$ 被输入且未给 $w_0$，  
+还会按第 1 节触发智能 $w_0$ 选择（该组合只有 1 交点区间，取其中点 $w_0=36.5$）。  
 `04_theta0.png`、`08_f2_theta0.png` 按第 2 节规则不生成。
 
 ### 叠加规则：不拉伸坐标轴
@@ -175,6 +181,8 @@ $\theta_+'$ 与右端余量扩展到约 $3.33$；因 $\theta_0$ 被输入且未�
 令 $u=\dot\theta^2$，交点条件 $u=(v_0/l)^2\csc^2\theta$ 等价于
 
 $$
+|  |  |  |
+| --- | --- | --- |
 v_0=g(\theta)\equiv l\sqrt{u(\theta)}\,\bigl|\sin\theta\bigr|,
 \qquad
 g_{\min}=\min_{\theta\in{\rm view}} g(\theta),\qquad
@@ -185,7 +193,7 @@ $$
 在 $v_0^*$ 处两支汇合后消失，在 $g_{\min}$ 处左支从视窗左边界进入。  
 默认值下（右端按 ${\theta_+}'$ 扩展后）$g_{\min}=0.03494$、$v_0^*=0.95311\ \mathrm{m/s}$（位于 $\theta^*=1.27364$），  
 而 $v_0=0.95$ 正落在区间内，所以**基准图里就有 2 个交点**  
-（$\theta_\times=1.25288\,(=\theta_c),\,1.29405$）；把 $v_0$ 抬到 $1.05>v_0^*$ 交点即消失。
+（$\theta_\times=1.25288\,(=\theta_c),\,1.29405$）；把 $v_0$ 抬到 $1.05>v_0^*$ 交点即消失。  
 输入 `--v0 0.9` 会触发第 1 节的智能 $w_0$ 选择（$w_0=19.3125$），因此仍有 2 个交点。
 
 > $w_0=0$ 时 $v_0$ 仍为 $0.95$（两者已解耦）；若把 $v_0$ 设为 $0$，参考解退化为零线，  
@@ -193,41 +201,42 @@ $$
 
 ### 交点 $\theta_\times$ 随 $w_0$ 变化图与默认 $w_0$ 的智能选择
 
-**本版取消 $f_1$ 诊断图**（原 `10_f1_baseline.png` 与 `11`…`18` 共 9 张分图及全部
-`f1_*` 元数据都不再输出，编号缺号不重排），改为新增一张
-`20_crossings_w0.png`，展示交点 $\theta_\times$ 随初始角速度 $w_0$ 的变化——与已有的
+**本版取消 $f_1$ 诊断图**（原 `10_f1_baseline.png` 与 `11`…`18` 共 9 张分图及全部  
+`f1_*` 元数据都不再输出，编号缺号不重排），改为新增一张  
+`20_crossings_w0.png`，展示交点 $\theta_\times$ 随初始角速度 $w_0$ 的变化——与已有的  
 `08_v0.png` (b) 格（$\theta_\times$ 随 $v_0$ 变化）同一思路。
 
-**一次积分即可扫描整族 $w_0$**。由 $u=2k_R(C-yy)/K$、$C=w_0^2/(2k_R)$，而 $K$、$yy$
+**一次积分即可扫描整族 $w_0$**。由 $u=2k_R(C-yy)/K$、$C=w_0^2/(2k_R)$，而 $K$、$yy$  
 都与 $w_0,v_0$ 无关，得仿射关系
 
 $$
 u(\theta;w)=u(\theta;w_0)+\frac{w^2-w_0^2}{K(\theta)} .
 $$
 
-因此只需解一次 ODE 得到 $( \theta,u_0,K)$，任意 $w$ 的曲线都是一次向量加法，
+因此只需解一次 ODE 得到 $( \theta,u_0,K)$，任意 $w$ 的曲线都是一次向量加法，  
 再在基础视窗内用统一的变号检测求交点数即可（默认 801 个采样点）。
 
 **默认 $w_0$ 的三条规则**：
 
 1. 显式输入 $w_0$ → 用输入值，不生成 `20_crossings_w0.png`；
 2. 任何参数都不输入（全默认），或只给 `--at-pi2` / `--show-neg` 这类开关 → 用原始默认值 20；
-3. 输入了其它数值参数却没有输入 $w_0$ → 扫描 $w_0$ 区间，优先取"$\Phi_1\cap\Phi_2$ 恰有
-   2 个交点"的最长连续区间中点；没有 2 交点区间则取 1 交点区间中点；连 1 交点区间
-   都没有才回退到 20。选出的 $w_0$ 直接作为**有效值**带入 `baseline` 及后续全部图像的
+3. 输入了其它数值参数却没有输入 $w_0$ → 扫描 $w_0$ 区间，优先取"$\Phi_1\cap\Phi_2$ 恰有  
+   2 个交点"的最长连续区间中点；没有 2 交点区间则取 1 交点区间中点；连 1 交点区间  
+   都没有才回退到 20。选出的 $w_0$ 直接作为**有效值**带入 `baseline` 及后续全部图像的  
    计算与绘制，并写入 `params.json` 的 `effective_params.w0` 与 `w0_selection`。
 
-`20_crossings_w0.png` 分两格：(a) 在固定 $\Phi_2$ 上画 5 条不同 $w_0$ 的 $\Phi_1$ 并用空心圆
-标出交点；(b) 画左右两支交点轨迹 $\theta_{\times,1}(w_0)$、$\theta_{\times,2}(w_0)$，
-用阴影标出 2 交点 $w_0$ 区间，并用竖线 / 圆点标出当前有效 $w_0$ 及其交点。
+`20_crossings_w0.png` 分两格：(a) 在固定 $\Phi_2$ 上画 5 条不同 $w_0$ 的 $\Phi_1$ 并用空心圆  
+标出交点；(b) 画左右两支交点轨迹 $\theta_{\times,1}(w_0)$、$\theta_{\times,2}(w_0)$，  
+用阴影标出 2 交点 $w_0$ 区间，并用竖线 / 圆点标出当前有效 $w_0$ 及其交点。  
 该图只在未输入 $w_0$ 时生成。
 
 **斜率场专用说明图**仍为 `19_slope_field.png`：
 
-| 文件 | 内容 | 看什么 |
-| --- | --- | --- |
-| `19_slope_field.png` | (a) 全平面对称双圆扇形全景 + 色标；(b) $\mu\in[-\mu_s,\mu_s]$ 族斜率曲线与 $\Phi_2'(\theta)$ | 相切点 $\theta_f$ 满足 $F(\mu_s)=\Phi_2'$；$\mu\to$颜色/明度映射；始终生成 |
-| `20_crossings_w0.png` | (a) 5 条不同 $w_0$ 的 $\Phi_1$ + 固定 $\Phi_2$ + 交点；(b) 交点分支随 $w_0$ | 2 交点 $w_0$ 区间与当前有效 $w_0$；只在未输入 $w_0$ 时生成 |
+| 文件                    | 内容                                                                       | 看什么                                                       |
+| --------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `19_slope_field.png`  | (a) 全平面对称双圆扇形全景 + 色标；(b) $\mu\in[-\mu_s,\mu_s]$ 族斜率曲线与 $\Phi_2'(\theta)$ | 相切点 $\theta_f$ 满足 $F(\mu_s)=\Phi_2'$；$\mu\to$颜色/明度映射；始终生成 |
+| `20_crossings_w0.png` | (a) 5 条不同 $w_0$ 的 $\Phi_1$ + 固定 $\Phi_2$ + 交点；(b) 交点分支随 $w_0$            | 2 交点 $w_0$ 区间与当前有效 $w_0$；只在未输入 $w_0$ 时生成                  |
+
 
 ### $f_2(\theta)$：积分因子的倒数
 
@@ -257,6 +266,7 @@ $$
 3. **只依赖 6 个参数**：$K$ 只由 $I_1,I_2$ 与积分起点决定，故 $f_2$ 只随  
    $\mu_m,m,l,I,k_R,\theta_0$ 变化；$k_R$ 只是整体乘数（$f_2/(2k_R)=1/K$ 与 $k_R$ 无关），  
    而 $F_0,w_0,v_0$ **完全不进入 $K$**，由 `09_f2_invariant.png` 验证曲线逐点重合。
+
 
 
 
@@ -303,6 +313,8 @@ $$
 `--at-pi2 --mu 0.55` 则 $R=0.502843$、基础视窗 $[1.067953,\ 2.073640]$。
 以上是设计值，右端仍按第 1 节规则以 $\max(\text{viewEnd},{\theta_+}')+\text{余量}$ 外扩。
 
+|  |  |  |
+| --- | --- | --- |
 **参考解**：中心视窗含 $\pi/2$，视窗内 $|\sin\theta|\ge\sin\theta_{stop}
 =1/\sqrt{1+\mu_m^2}\approx0.9285$，故 $\csc^2\theta$ 有界（默认 $u_{\rm ref}=361\sim419$）、
 没有 $\theta=\pi$ 的极点。因此差值图不启用扩展视窗的 `ytop` 屏蔽，`08` 的阈值系数仍是 1。
@@ -319,6 +331,8 @@ $$
 默认参数下的示例数值：$\theta_{stop}=1.190290$、$R=0.380506$、$C=4363.636364$；
 基础视窗设计值 $[1.190290,\ 1.951303]$，右端按 ${\theta_+}'$ 扩到 $2.1094$
 （实际视窗 $[1.1903,\ 2.1094]$）；$\theta_c=1.50956$、$\theta_f=1.61630$、
+|  |  |
+| --- | --- |
 ${\theta_+}'=1.99944$、$\dot\theta|_{t_f}=19.0197$；交点仍是 2 个
 （$\theta_\times=1.50956,\ 1.68616$）；$g_{\min}=0.00382$、$v_0^*=1.00307$ m/s；
 $f_2(\pi/2)=0.091667$、$f_2(\pi-\theta_{stop})=0.035451$、
@@ -353,6 +367,8 @@ $K(\pi-\theta_{stop})=2.585706$。共输出 **10 幅图**（含 `19_slope_field.
 - $\theta_f$：$\mu_s$ 支斜率场与 $\Phi_2$ **相切**之处，即
   $F(\theta,\Phi_2(\theta);\mu_s)=\Phi_2'(\theta)$ 在 $\theta_c$ 右侧的第一个根，
   其中 $\Phi_2'(\theta)=-2(v_0/l)^2\cos\theta/\sin^3\theta$；
+|  |  |
+| --- | --- |
   对应 $\dot\theta\big|_{t=t_f}=\sqrt{\Phi_2(\theta_f)}$。
 - ${\theta_+}'$：${\Phi_1}'$ 在 $\theta_f$ 右侧的**第一个零点**。
 
@@ -402,7 +418,10 @@ $\theta_f,{\Phi_1}',{\theta_+}'$，相关曲线整条按虚线处理、右边界
 图上标注 `no tangency`，仍从 $(\theta_c,\Phi_2(\theta_c))$ 积分 ${\Phi_1}'$。
 
 默认值下 $\mu_m=0.4,\ \mu_s=0.6,\ \theta_c=1.252876,\ \theta_f=1.282888,$
+|  |  |
+| --- | --- |
 $\dot\theta|_{t_f}=19.8156,\ {\theta_+}'=1.541566$，视窗右端由 $1.6208$ 扩到 $1.6516$。
+
 
 ### 符号表
 
@@ -448,10 +467,25 @@ $$
 所有物理量都能从命令行 / 函数入参覆盖；**未输入就用默认值**，不再强制交互输入。  
 展示参数变化的图**只对未被输入的参数**生成（规则见下）。
 
+除了命令行，还提供**两套图形界面**，都不含任何物理计算，也不改变绘图与命名规则：
+
+- **纯 Python 版（推荐，无需 MATLAB）**：解压 `theta_sweep_Python版交付包.zip`，
+  Windows 双击 `启动GUI.bat`、Linux/macOS 运行 `./启动GUI.sh`，或在包目录执行
+  `python theta_sweep_gui.py`，即打开启动台；双击 `生成EXE.bat`（或
+  `python build_exe.py`）打包出 `dist/theta_sweep_gui.exe`，之后双击 exe 即可使用，
+  目标电脑**不需要装 Python**。详见第 9.2 节与包内两份 GUI 文档。
+- **MATLAB 版**：在 MATLAB 命令行输入 `theta_sweep_gui`，或运行
+  `make_gui_exe.m` 打包出的 `.exe`。详见第 9.1 节。
+
+两者结构相同：在「参数输入与运行」页填本次参数、在「配置默认值」页设默认基准与
+输出路径；界面只把输入拼成参数后调用绘图程序。完整说明见各包内的
+`GUI_使用文档.md` / `GUI_调用流程.md`，依赖安装与 cmd 命令见 `安装依赖与生成EXE.md`。
+
 ### 扫描图的生成规则（按输入过滤）
 
 每次运行先记下本次**显式输入了哪些物理量**（`given`，其中 `omega2` 等价于给定 $k_R$），
 再据此决定出哪些"随参数变化"的图：
+
 
 > **有输入值的物理量 → 不生成它对应的变化图；所有没输入的量（包括 $w_0$）→ 一律照常出图。**
 
@@ -518,7 +552,23 @@ python3 theta_sweep.py 20 -o mydir             # 指定输出目录（优先于�
 | `-o` / `--outdir`           | 输出目录            | 按输入自动命名；全默认 `sweep_default/`              |
 
 
-依赖：`numpy`、`scipy`、`matplotlib`。
+另有独立的 `theta_f2.py`（$f_2$ 图集，9 张）与纯 Python 图形界面入口：
+
+```bash
+python3 theta_f2.py                                     # -> f2_default/（9 张 + params.json）
+python3 theta_f2.py --mu 0.55 -o f2_demo               # 给定参数 + 指定输出目录
+python3 theta_sweep_gui.py                              # 打开 GUI 启动台
+python3 theta_sweep_gui.py --run-cli theta_sweep -o OUT # GUI 包的无窗口绘图后端
+python3 theta_sweep_gui.py --run-cli theta_f2   -o OUT  # 后端切到 f2 目标
+python3 ts_gui_core.py check_sync                       # 参数表与绘图程序一致性自检
+python3 build_exe.py                                    # PyInstaller 一键打包（第 9.2 节）
+```
+
+依赖：`numpy`、`scipy`、`matplotlib`、`Pillow`（GUI 的 baseline 预览用）；
+`tkinter` 属 Python 标准库，Windows 官方安装包勾选 `tcl/tk and IDLE` 即可，
+Linux 需 `sudo apt install python3-tk`。生成 `.exe` 另需 `pyinstaller`。
+一键安装、离线下载与 cmd 命令见 `安装依赖与生成EXE.md`。
+
 
 ### MATLAB
 
@@ -671,6 +721,7 @@ python3 theta_sweep.py --I 1.2e-5                       # 故意让 kR/I 改变
 **扫描族围绕"当前有效值" $b$ 生成**：某参数有输入值则 $b$ 是输入值，否则是默认值；但**只对未被输入的参数真正画出这一族曲线**（规则见第 2 节）。  
 下表的"默认取值"一列是全部取默认值时的结果。
 
+
 | 被输入的物理量 | 整张不生成 | 复合图中被跳过的子面板 |
 | --- | --- | --- |
 | $\mu_m$ | `02_mu_m.png`、`03_f2_mu.png` | `06` 的 $\mu_m$ 面板、`07` 的 (d) $\Delta u$ vs. $\mu_m$ |
@@ -710,6 +761,7 @@ $\max(10^{-12},10^{-6}b)$，否则 $I$ 的整族会被旧的绝对下限 $10^{-3
 
 ---
 
+
 ## 4. 输出图像
 
 | 文件 | 内容 | 看什么 |
@@ -745,6 +797,8 @@ $\max(10^{-12},10^{-6}b)$，否则 $I$ 的整族会被旧的绝对下限 $10^{-3
 **叠加与标注规则**：
 
 - $01$–$05$、$07$、$08$ 的 $\dot\theta^2$ 面板叠加参考解（品红点划线）；  
+|  |  |  |
+| --- | --- | --- |
   $\dot\theta$ 面板叠加 $(v_0/l)|\csc\theta|$ 的正支；坐标轴上下限不改动。
 - **交点**用空心圆标出：$01$、$07$、$08$ 另标 $\theta_\times$ 数值，$02$–$05$ 只标圆点；  
   无交点时 $01$ 写明 $v_0\notin[g_{\min},v_0^*]$。
@@ -797,6 +851,8 @@ $\max(10^{-12},10^{-6}b)$，否则 $I$ 的整族会被旧的绝对下限 $10^{-3
 4. **纵轴重定标**：`ylims_motion`/`ylimMotion` 只按视窗内 $\Phi_1$ 的采样点定标，
    ${\Phi_1}'$ 只在 $2\max u$ 以内参与、$\Phi_2$ 的 $\csc^2$ 发散段**不参与定标**；
    $\dot\theta$ 面板自 0 起。因此右端扩展到 ${\theta_+}'$、叠加 $\Phi_2$ 都**不会放缩坐标轴**。
+|  |  |  |
+| --- | --- | --- |
 5. **交点是区间判据，不是单阈值**：视窗内 $g=l\sqrt u|\sin\theta|$ 的值域为
    $[g_{\min},v_0^*]=[0.03494,0.95311]$ m/s（$v_0^*$ 位于 $\theta^*=1.27364$）。
    默认 $v_0=0.950$ 落在区间内，出现 2 个交点
@@ -832,6 +888,8 @@ $\max(10^{-12},10^{-6}b)$，否则 $I$ 的整族会被旧的绝对下限 $10^{-3
     `view_end_label` 会写明本次右端点是 `pi/2` 还是 `pi`。
 13. **三条曲线与斜率场是同一套构造**：默认下 $\theta_c=1.25288$ 正是
     $\Phi_1\cap\Phi_2$ 的第一个交点，$\theta_f=1.28289$ 是 $\mu_s=0.6$ 支斜率场与
+|  |  |
+| --- | --- |
     $\Phi_2$ 的相切点，$\dot\theta|_{t_f}=19.8156$；以此重积分的 ${\Phi_1}'$ 在
     ${\theta_+}'=1.54157$ 过零，故右端由 $1.6208$ 扩到 $1.6516$。实线三段依次是
     $[\theta_0,\theta_c]$、$[\theta_c,\theta_f]$、$[\theta_f,{\theta_+}']$，首尾相接；
@@ -846,6 +904,8 @@ $\max(10^{-12},10^{-6}b)$，否则 $I$ 的整族会被旧的绝对下限 $10^{-3
     $\theta_f\equiv\theta_c$，此时只有灰色扇形、无彩色高亮段与相切短线。
 
 ---
+
+
 
 ## 6. 示例运行（全部默认，$w_0=20$ rad/s）
 
@@ -1011,7 +1071,11 @@ python3 theta_sweep.py --th0 2.2
 
 ## 7. 完整代码
 
-下面三份代码与仓库中的 `theta_sweep.py`、`theta_sweep.m`、`theta_f2.m` **逐字节一致**。
+下面 7.1–7.3 三份代码与仓库中的 `theta_sweep.py`、`theta_sweep.m`、`theta_f2.m` **逐字节一致**
+（改动源码后须同步替换对应代码块）。7.4 列出纯 Python 界面与打包文件：它们数量多、
+迭代快，故不在本文内嵌源码，以交付包中的文件为准，并附一致性自检方法。
+
+
 
 
 
@@ -3193,6 +3257,8 @@ if __name__ == "__main__":
 
 
 
+
+
 ### 7.2 MATLAB（`theta_sweep.m`）
 
 ```matlab
@@ -3253,7 +3319,11 @@ function theta_sweep(w0, varargin)
 %   th0 = theta_stop + 0.15*(pi/2-theta_stop): 与 F0/v0 配套, 使默认下
 %   Phi1 与 Phi2 在视窗内有 2 个交点 (theta_c > theta0).
 %
-% 可输入参数: w0, mu, muS, m, l, I, kR, omega2, F0, th0, v0, atPi2, showNeg, outdir
+% 可输入参数: w0, mu, muS, m, l, I, kR, omega2, F0, th0, v0, atPi2, showNeg, outdir, config
+%   'config' (struct, 可选): 图形界面传入的默认基准配置. 它覆盖 defaultParams 的
+%   基准值、默认 w0 与默认输出根目录 (字段 outRoot), 但**不计入 given/numGiven**,
+%   也不参与 outName 命名, 所以扫描图过滤与 w0 智能选择规则完全不变.
+%   命令行不传 'config' 时, 本函数行为与旧版一致 (向下兼容).
 %   atPi2=true: theta0 精确取 pi/2 (十进制无法精确输入), 视窗以 pi/2 为中心、
 %   半径 pi/2-theta_stop; 该初始角算作 "显式输入", 不出 theta0 变化图.
 %   未给出的量用默认值. w0 既可作首个位置参数, 也可用 'w0' 名称-值对给出;
@@ -3336,8 +3406,14 @@ addParameter(ip, 'w0',      []);   % w0 也可用名称-值对给出 (优先于�
 addParameter(ip, 'atPi2',   []);   % true -> theta0 精确 pi/2 + 中心视窗
 addParameter(ip, 'showNeg', []);
 addParameter(ip, 'outdir',  '');
+addParameter(ip, 'config',  []);   % GUI 默认基准 (struct); 不计入 given
 parse(ip, varargin{:});
 o = ip.Results;
+% 'config' 可覆盖默认 w0 (仅在本次未显式给出 w0 时); 不改变 w0Given.
+if ~w0Given && isempty(o.w0) && isstruct(o.config) && ...
+        isfield(o.config,'w0') && ~isempty(o.config.w0)
+    w0 = double(o.config.w0);
+end
 if ~isempty(v0pos), o.v0 = v0pos; end
 if ~isempty(o.w0)
     w0 = double(o.w0);
@@ -3348,7 +3424,7 @@ if ~isnumeric(w0) || ~isscalar(w0)
           '直接写名称-值对, 例如 theta_sweep(''th0'',1.4757)']);
 end
 
-p = defaultParams(w0, o);
+p = defaultParams(w0, o, o.config);
 
 % given = 本次显式输入的物理量. 有输入值的量不再画 "随其值变化" 的图;
 % 未输入的量 (含 w0) 一律照常出多曲线扫描图. omega2 等价于给定 kR.
@@ -3408,8 +3484,13 @@ end
 
 here = fileparts(mfilename('fullpath'));
 if isempty(here), here = pwd; end
+root = here;                       % 'config'.outRoot 可改默认输出根目录
+if isstruct(o.config) && isfield(o.config,'outRoot') && ...
+        ~isempty(o.config.outRoot)
+    root = char(o.config.outRoot);
+end
 if isempty(o.outdir)
-    outdir = fullfile(here, outName(o, w0, w0Given));
+    outdir = fullfile(root, outName(o, w0, w0Given));
 else
     outdir = o.outdir;
 end
@@ -3662,7 +3743,7 @@ function v = jsonOrEmpty(v)
 if isempty(v) || ~isfinite(v), v = []; end
 end
 
-function p = defaultParams(w0,o)
+function p = defaultParams(w0,o,cfg)
 % 默认参数: 一组自洽的粉笔尺度 (想整体换初值只改下面这几行).
 %   实测约束 kR/I = 5500 s^-2 ; I 默认取 m*l^2/3, 但仍是独立输入参数.
 p.mu = 0.4;  p.muS = 0.6;  p.m = 0.01;  p.l = 0.05;
@@ -3672,6 +3753,16 @@ p.F0 = 0.25;  p.w0 = w0;  p.v0 = 0.95;
 p.th0 = [];  p.showNeg = false;
 p.centerView = ~isempty(o.atPi2) && o.atPi2;
 p.thStart = -1.6;  p.thEnd = 5.0;  p.N = 14000;
+% GUI 默认基准: 只改"基准默认值", 不碰 given (用户本次输入仍在下面覆盖).
+% w0 已在主流程由 config 覆盖, 故此处不再重复.
+if isstruct(cfg) && ~isempty(cfg)
+    cf = {'mu','muS','m','l','I','kR','F0','v0','th0','showNeg'};
+    for k = 1:numel(cf)
+        if isfield(cfg,cf{k}) && ~isempty(cfg.(cf{k}))
+            p.(cf{k}) = cfg.(cf{k});
+        end
+    end
+end
 f = {'mu','muS','m','l','I','kR','F0','v0','th0','showNeg'};
 for k = 1:numel(f)
     if isfield(o,f{k}) && ~isempty(o.(f{k}))
@@ -5511,6 +5602,8 @@ end
 
 
 
+
+
 ### 7.3 MATLAB（`theta_f2.m`）
 
 独立脚本，只绘制 $f_2(\theta)=2k_R/K(\theta)$；参数体系、视窗、扫描族、输出目录命名
@@ -5566,6 +5659,9 @@ function theta_f2(varargin)
 %
 % 输出: <outdir>/01_f2_baseline.png ... 09_f2_invariant.png (9 张) + params.json
 %       目录按实际输入参数自动命名 f2_<key>_<val>_..., 全默认 f2_default/.
+%   'config' (struct, 可选): 与 theta_sweep.m 相同的 GUI 默认基准配置, 覆盖
+%   defaultParams 的基准值与默认输出根目录 (字段 outRoot); 不计入显式输入,
+%   也不参与 outName 命名. 不传时行为与旧版一致.
 % 要求: MATLAB R2016b+ (脚本内局部函数, inputParser 名称-值对).
 
 ip = inputParser;
@@ -5583,6 +5679,7 @@ addParameter(ip, 'w0',      []);
 addParameter(ip, 'atPi2',   []);   % true -> theta0 精确 pi/2 + 中心视窗
 addParameter(ip, 'showNeg', []);
 addParameter(ip, 'outdir',  '');
+addParameter(ip, 'config',  []);   % GUI 默认基准 (struct); 不计入显式输入
 parse(ip, varargin{:});
 o = ip.Results;
 if ~isempty(o.showNeg)
@@ -5592,11 +5689,16 @@ if ~isempty(o.F0) || ~isempty(o.w0) || ~isempty(o.v0)
     fprintf('提示: F0 / w0 / v0 不进入 K, 不会改变 f_2 (见 09_f2_invariant.png)\n');
 end
 
-p = defaultParams(o);
+p = defaultParams(o, o.config);
 here = fileparts(mfilename('fullpath'));
 if isempty(here), here = pwd; end
+root = here;                       % 'config'.outRoot 可改默认输出根目录
+if isstruct(o.config) && isfield(o.config,'outRoot') && ...
+        ~isempty(o.config.outRoot)
+    root = char(o.config.outRoot);
+end
 if isempty(o.outdir)
-    outdir = fullfile(here, outName(o));
+    outdir = fullfile(root, outName(o));
 else
     outdir = o.outdir;
 end
@@ -5765,7 +5867,7 @@ s = sprintf('%.6g', v);
 end
 
 % ================================================================ 参数
-function p = defaultParams(o)
+function p = defaultParams(o,cfg)
 % 与 theta_sweep.m 完全同一组默认值 (想整体换初值只改下面这几行).
 %   实测约束 kR/I = 5500 s^-2 ; I 默认取 m*l^2/3, 但仍是独立输入参数.
 p.mu = 0.4;  p.m = 0.01;  p.l = 0.05;
@@ -5774,6 +5876,15 @@ p.kR = 5500*p.I;                    % 0.0458333 N*m
 p.F0 = 0.25;  p.w0 = 20.0;  p.v0 = 0.95;
 p.th0 = [];  p.N = 4000;
 p.centerView = ~isempty(o.atPi2) && o.atPi2;
+% GUI 默认基准: 只改"基准默认值", 不碰显式输入 (用户本次输入仍在下面覆盖).
+if isstruct(cfg) && ~isempty(cfg)
+    cf = {'mu','m','l','I','kR','F0','v0','w0','th0'};
+    for k = 1:numel(cf)
+        if isfield(cfg,cf{k}) && ~isempty(cfg.(cf{k}))
+            p.(cf{k}) = cfg.(cf{k});
+        end
+    end
+end
 f = {'mu','m','l','I','kR','F0','v0','w0','th0'};
 for k = 1:numel(f)
     if isfield(o,f{k}) && ~isempty(o.(f{k}))
@@ -6252,10 +6363,38 @@ close(fig);
 end
 ```
 
-仓库里的 `f2_default/` 预览图由等价的 Python 复现脚本生成，仅用于校验曲线形态；
+仓库里的 `f2_default/` 预览图由 `theta_f2.py` 生成（9 张 + `params.json`）；
 在 MATLAB 中运行 `theta_f2` 会覆盖为同名文件（内容一致、版式按 MATLAB 渲染）。
 
+### 7.4 纯 Python 界面与打包（不内嵌源码）
+
+`theta_sweep_Python版交付包.zip` 解压后的 `theta_sweep_python/` 是一套自洽的纯 Python
+实现，**不含任何 `.m` 文件**。其中 `theta_sweep.py` 与 7.1 逐字节一致，其余文件如下
+（数量多、迭代快，故此处不内嵌源码，以交付包中的文件为准）：
+
+| 文件 | 作用 | 是否含绘图 |
+| --- | --- | --- |
+| `theta_f2.py` | $f_2$ 图集（9 张），复用 `theta_sweep` 的数学函数与 `DEFAULTS` | 是 |
+| `theta_sweep_gui.py` | 唯一入口：无参数开启动台；带 `--run-cli` 时充作无窗口绘图后端 | 否 |
+| `theta_sweep_run_gui.py` | 参数输入与运行页 | 否 |
+| `theta_sweep_config_gui.py` | 默认值配置页 | 否 |
+| `ts_gui_core.py` | 参数表 `SPEC`、配置读写、`build_args`、目录命名、一致性自检 | 否 |
+| `ts_gui_ui.py` | 窗口辅助（居中、悬停提示、使用文档、baseline 预览） | 否 |
+| `ts_gui_backend.py` | 注入配置默认值后调用 `theta_sweep.main()` / `theta_f2.main()` | 否 |
+| `build_exe.py` | PyInstaller 一键打包（默认 `--onefile --windowed`） | 否 |
+| `启动GUI.bat` / `启动GUI.sh` | 免打包启动（自动检查依赖） | 否 |
+| `生成EXE.bat` | 自动装 `pyinstaller` 并打包 | 否 |
+| `requirements.txt` | 运行依赖清单 | — |
+| `GUI_使用文档.md` / `GUI_调用流程.md` | 操作说明与同步规则 | — |
+| `安装依赖与生成EXE.md` / `安装依赖.bat` | 依赖包信息、cmd 安装与离线下载命令 | — |
+| `sweep_default/` | 11 张 baseline 预览图 + `params.json`（「预览」按钮用） | — |
+
+调用链与同步规则见第 9.2 节；一致性自检为 `python ts_gui_core.py check_sync`，
+它比对 `SPEC` 与 `theta_sweep.INPUT_KEYS` / `theta_f2.INPUT_KEYS`，返回 `ok=True` 才算同步。
+
 ---
+
+
 
 
 
@@ -6289,12 +6428,18 @@ end
   默认视窗不传该参数，行为不变。
 - **奇点保护兜底**：$I_1$ 全域恒正（$I=ml^2/3$ 时全域最小值
   $7.37\times10^{-6}=0.8845I$，视窗内 $7.69\times10^{-6}\sim8.33\times10^{-6}$），$K=e^q>0$；
+|  |  |  |
+| --- | --- | --- |
   `drawRef` 仍保留 $|\sin\theta|<10^{-3}$ 与"框外置 NaN"作为输入极端参数时的保护。
 - **参考解只画框内段**：画之前先定好坐标框（纵轴只由 ODE 解决定），再把
+|  |  |  |
+| --- | --- | --- |
   $|\sin\theta|<10^{-3}$、$r>1.02\,y_{\max}$ 的点置 `NaN`；`matplotlib` 自动断线、
   MATLAB `plotSafe` 直接跳过。整条在框外时图例加 $\uparrow$。
 - **交点用向量化求根**：令 $d(\theta)=u-u_{\rm ref}$，取相邻采样点 $d_i d_{i+1}<0$
   的段做线性插值；只在 $u\ge0$ 且落在**视窗**内的点参与，不会产生假根。
+|  |  |  |
+| --- | --- | --- |
 - **临界带**：`gRange` 在视窗内给出 $g=l\sqrt u\,|\sin\theta|$ 的最小值与最大值，
   $g_{\min}$ 与 $v_0^*$ 由同一条 ODE 解直接算出；`08` 的 (b) 格扫 240 个 $v_0$，
   横轴聚焦 $[0.8g_{\min},1.15v_0^*]$，画出两支交点轨迹在 $v_0^*$ 处汇合。
@@ -6395,3 +6540,148 @@ end
   `w0_rule/w0_selection/w0_crossings_figure` 与
   `slope_field_hl_*/slope_field_cmap` 等字段；本版所有 `f1_*` 函数、图与元数据
   均已删除。`muS` 也计入 `OUT_ORDER` 的输出目录命名。
+
+---
+
+## 9. 图形界面与交付包
+
+不想在命令行敲函数名与参数时，可以用图形界面。目前提供两套实现：
+**9.1 MATLAB 版**（`.m` 文件 + `mcc` 打包）与 **9.2 纯 Python 版**
+（tkinter + PyInstaller，可生成免装 Python 的 `.exe`）。两者遵循同一约定：
+界面层不含任何物理计算与绘图代码，只组装参数并调用底层绘图程序，
+因此扫描过滤、智能 $w_0$、输出目录命名全部保持本文前述规则。
+
+| 交付包 | 适用环境 | 顶层内容 |
+| --- | --- | --- |
+| `theta_sweep_GUI_交付包.zip` | 有 MATLAB（R2016b+） | `theta_sweep_gui/`：绘图与界面 `.m`、两份 GUI 文档、本文、`sweep_default/` |
+| `theta_sweep_Python版交付包.zip` | 只需 Python 3.9+，可打包为 `.exe` | `theta_sweep_python/`：纯 Python 绘图/界面/打包脚本、本文、两份 GUI 文档、依赖安装说明、`sweep_default/`；**不含 `.m`** |
+
+### 9.1 MATLAB 版（.m GUI）
+
+入口是主启动台
+`theta_sweep_gui`，它只做选择，所有绘图仍由 `theta_sweep.m` / `theta_f2.m` 完成；
+界面里没有任何数值计算或绘图代码。
+
+**调用链**（`ts_gui_core` 是纯逻辑层，可独立测试）
+
+```text
+用户 / .exe
+  -> theta_sweep_gui.m                主启动台
+       ├─ theta_sweep_config_gui.m   配置默认值 -> ts_gui_core('config_save')
+       │                                     -> theta_sweep_gui_config.txt
+       ├─ theta_sweep_run_gui.m      参数输入 -> ts_gui_core('build_args')
+       │                                     -> feval('theta_sweep'|'theta_f2', args{:})
+       └─ ts_gui_ui('help'|'preview') 使用文档 / baseline 预览窗口
+  -> ts_gui_core.m                   参数表 / 配置读写 / 组装参数 / 一致性自检
+  -> theta_sweep.m, theta_f2.m       真正的绘图函数（唯一含物理计算的一层）
+```
+
+点「运行」时拼出的参数形如
+
+```text
+{'config', cfgStruct, 'mu', 0.55, 'outdir', '<outRoot>/my_run'}
+```
+
+其中 `config` 与「用户本次显式输入」是两条独立通道，详见下文。
+
+**新增的可选参数 `'config'`**
+
+为支持界面配置默认值，两个绘图函数的 `inputParser` 各增加了一个**可选**参数
+`'config'`（struct）。它覆盖 `defaultParams()` 的基准值、默认 $w_0$ 与默认输出
+根目录 `outRoot`，但**不计入 `given` / `numGiven`，也不参与 `outName` 命名**。
+因此本节的扫描图过滤规则、智能 $w_0$ 规则与输出目录自动命名规则全部保持原样：
+
+| 场景 | 效果 |
+| --- | --- |
+| 命令行不传 `'config'` | 与增加该参数之前逐字节一致（已回归验证） |
+| 只传 `'config'` 改默认值 | 按新默认值出图，仍生成全组扫描图，目录仍为 `sweep_default/` |
+| 再显式给某参数 | 该参数计入 `given`，跳过其变化图、触发智能 $w_0$、目录带上该参数 |
+| 运行页填「输出文件夹名」 | 追加 `'outdir'`，用特别命名；留空则完全交给默认命名规则 |
+
+**界面文件清单**
+
+| 文件 | 作用 |
+| --- | --- |
+| `theta_sweep_gui.m` | 主启动台（主程序），选择进入哪个子界面 |
+| `theta_sweep_run_gui.m` | 参数输入与运行界面（页面只标变量名） |
+| `theta_sweep_config_gui.m` | 默认值配置界面 |
+| `ts_gui_core.m` | 共享逻辑：参数表 `specAll()`、配置读写、`build_args`、一致性自检 |
+| `ts_gui_ui.m` | 共享窗口：新建窗口、使用文档、baseline 预览、路径选择 |
+| `theta_sweep_gui_config.txt` | 纯文本默认配置（首次运行自动生成于 `prefdir`） |
+| `GUI_使用文档.md` | 完整操作说明（界面内「使用文档」按钮直接打开） |
+| `GUI_调用流程.md` | 调用链、参数表驱动设计与同步规则 |
+| `make_gui_exe.m` | 可选的 `mcc` 打包脚本 |
+
+**同步约束**：以后对绘图函数及其功能的任何调整，都必须同步更新
+`ts_gui_core.m` 的 `specAll()` / `cfgNumKeys()` 与相应文档，并运行
+`ts_gui_core('check_sync')` 确认 `.ok` 为真；启动台会自动显示该自检结果。
+完整的「改了什么 → 必须同步改什么」清单见 `GUI_调用流程.md` 第 5 节。
+向下兼容：只要保持名称-值对入口与可选 `'config'`，老脚本与老调用方式均不受影响。
+
+### 9.2 纯 Python 版（tkinter GUI + PyInstaller exe）
+
+**交付形态**：`theta_sweep_Python版交付包.zip` 解压得 `theta_sweep_python/`，
+文件清单见 7.4。不需要 MATLAB、不需要在命令行敲函数名，三条路线：
+
+| 路线 | 操作 | 结果 |
+| --- | --- | --- |
+| 免打包 | 双击 `启动GUI.bat`（Windows）/ `./启动GUI.sh`，或 `python theta_sweep_gui.py` | 打开启动台；首次运行自动检查依赖 |
+| 生成 exe | 双击 `生成EXE.bat`，或 `python build_exe.py` | `dist/theta_sweep_gui.exe`，双击即用，目标机无需 Python |
+| 纯命令行 | `python theta_sweep.py` / `python theta_f2.py` | 与界面结果完全一致（第 2 节） |
+
+**调用链**（唯一入口、单向依赖）：
+
+```text
+双击 exe / 启动GUI.bat / python theta_sweep_gui.py
+  -> theta_sweep_gui.py                 唯一入口
+       ├─ 无参数 -> launch() 启动台 (tkinter)
+       │     ├─ 输入参数并运行 -> theta_sweep_run_gui.open_window()
+       │     ├─ 配置默认值     -> theta_sweep_config_gui.open_window()
+       │     ├─ 使用文档       -> ts_gui_ui.help_window()
+       │     └─ baseline 预览  -> ts_gui_ui.preview_window()
+       └─ --run-cli <target> <参数> -> ts_gui_backend.run()
+              └─ apply_config(patch ts.DEFAULTS) -> theta_sweep.main() / theta_f2.main()
+                   -> 11 张 / 9 张 PNG + params.json + run.log
+  界面层共用 ts_gui_core.py（参数表/配置/命名/自检）与 ts_gui_ui.py（窗口辅助）
+```
+
+GUI 点「运行」时由 `ts_gui_core.backend_command()` 启动一个子进程：
+源码模式 `python theta_sweep_gui.py --run-cli theta_sweep --mu 0.55 -o OUT`，
+exe 模式 `theta_sweep_gui.exe --run-cli theta_sweep --mu 0.55 -o OUT`。
+**同一个 exe 兼作绘图后端**，因此只需打一个包；后台线程只写 `queue.Queue`、
+主线程 `after()` 轮询刷新，界面不卡住。`--windowed` 下 stdout 可能为 `None`，
+由 `<输出目录>/run.log` 兜底回显。
+
+**默认值与显式输入分两条通道**（与 9.1 的 `'config'` 同理）：配置页默认值由
+`ts_gui_backend.apply_config()` 在子进程里 patch `theta_sweep.DEFAULTS`，
+**不计入 `given`**；运行页填的值才作为命令行参数计入 `given`。因此配置默认值
+不会误触发「跳过扫描图」「智能 $w_0$」「输出目录改名」。`theta_f2.py` 复用同一份
+`DEFAULTS`，patch 一处、两个绘图程序同时生效，保证「默认参数只有一份」。
+
+**依赖与生成 exe**（完整包信息、cmd 命令与离线下载见 `安装依赖与生成EXE.md`）：
+
+```bat
+py -m pip install --upgrade pip
+py -m pip install -r requirements.txt pyinstaller -i https://pypi.tuna.tsinghua.edu.cn/simple
+py build_exe.py
+```
+
+`build_exe.py` 打包前先做 `preflight()` 依赖自检（逐个 import
+`numpy/scipy/matplotlib/PIL/tkinter` 并打印所用解释器，缺包即中止；
+也可单独运行 `py build_exe.py --check`），打包参数含 `--collect-all scipy`，
+避免 exe 在启动台 `config_load → import theta_sweep` 时报 `No module named 'scipy'`。
+三个 `.bat` 一律用同一个解释器（`py` 优先、回退 `python`）调用 `%PY% -m pip`，
+防止「依赖装到 A、打包用 B」。诊断与修复步骤见 `安装依赖与生成EXE.md` 第 6 节。
+
+> PyInstaller **不能交叉编译**：要 Windows 的 `.exe` 必须在 Windows 上打包；
+> 把整个 `dist/` 文件夹拷到另一台 Windows 电脑即可双击使用（两份 `.md` 与
+> `sweep_default/01_baseline.png` 供「使用文档」「预览」按钮使用，须随行）。
+
+**同步约束**：`ts_gui_core.py` 的 `_spec_raw()` 是绘图参数 ↔ 界面控件的唯一映射表。
+以后改 `theta_sweep.py` / `theta_f2.py` 的 `INPUT_KEYS`、增删绘图程序、加减开关或图集，
+必须同步更新该表、运行页目标列表、后端白名单与 `GUI_使用文档.md`，并执行
+`python ts_gui_core.py check_sync`（启动台底部也会显示自检结果，出现「【需同步】」即需处理）。
+完整清单见包内 `GUI_调用流程.md` 第 5 节。默认参数数值变化（如 `F00`/`V00`/`TH0_FRAC`）
+无需改界面代码，界面现场读取 `DEFAULTS`。
+向下兼容：不带 `--run-cli`、配置保持出厂默认时，后端与直接运行 `python theta_sweep.py`
+的 stdout、图集与 `params.json` 逐项一致（已回归验证）。
