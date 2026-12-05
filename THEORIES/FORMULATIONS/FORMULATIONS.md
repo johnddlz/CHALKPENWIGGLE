@@ -174,7 +174,7 @@ For the first one, we just need to plot $\dot{\theta}^2$ as a function of $\thet
 
 As for the second, we can examine $F_\tau\left(\theta\right)$ find where it exceeds maximum friction allowed $\max\limits_{static} \{ F_\tau \} = \mu _s F_n$ . Or, back to our $\left(\theta, {\dot{\theta}}^2\right)$ graph, it happens when ${\Phi _1}'(\theta)$ , the solution function with the initial values the same as $\Phi _2(\theta)$ but in the conditions of Phase 1.1 with $\mu _m$ substituted by $\mu _s$ , is tangent to $\Phi _2$ at its initial point (we would call it $\theta _f$ ).
 
-For the third, we can watch for $F_n$ and find its zeros.
+For the third, we can watch for $F_n$ and find its zeros. Or, similar to $F_{\tau}$ , we can produce a graph that compares, in the $(\theta, \dot{\theta}^2)$ space, the slope of the curve of motion decided by the DEs $\frac{\mathrm{d}\Phi}{\mathrm{d}\theta}$ and the slope given when $F_n \equiv 0$.
 
 All above considerations would be proceeded after we deduce the equations of motion and mechanics of Phase 1.2.
 
@@ -212,7 +212,7 @@ $$
 
 #### General considerations
 
-The breakdown of sustained touch is caused by the breakdown of friction, or *the Stick-slip Phenomenon*. To explain it in detail, it involves the difference between the maximum static friction and sliding friction under the same load. Writing in friction coefficients, it's
+The breakdown of sustained touch happens in the wake of the breakdown of friction, or *the Stick-slip Phenomenon*. To explain it in detail, it involves the difference between the maximum static friction and sliding friction under the same load. Writing in friction coefficients, it's
 $$
     \mu _s - \mu _m = \Delta \mu>0
 $$
@@ -221,13 +221,13 @@ as shown in the graph.
 
 So when the driving force gradually increases, and the pressing force remains unchanged, at the point where it's slightly above $\max\limits_{static} \{ F_\tau \} = \mu _s F_n$, the acceleration of the object would experience a sudden increase, and the object would quickly get into motion.
 
-In our case, the recover torque $R$ works as the driving 'force'. Though we also need to consider the increase of $F_n$ in the process, it turns out that with appropriate parameters, the resulting drequired friction would exceed the limit of static friction and phase transition would happen: the mode of motion would turn back from Phase 1.2 to Phase 1.1', but with different initial values, especially a $\dot{\theta}_{t=t_f}$ that might exceed the limit of positive sliding(i.e. sliding that accelerates against velocity difference). In such cases, the contact would be lost due to the quick accleration of swinging back.
+In our case, the recover torque $R$ works as the driving 'force'. Though we also need to consider the increase of $F_n$ in the process, it turns out that with appropriate parameters, the resulting required friction would exceed the limit of static friction and phase transition would happen: the mode of motion would turn back from Phase 1.2 to Phase 1.1', in the same form of motion DE but with different initial values, especially a $\dot{\theta}_{t=t_f}$ that might exceed the limit of positive sliding(i.e. sliding that accelerates against velocity difference). In such cases, the contact would be lost due to the quick accleration of swinging back.
 
 Up to now, we haven't been treating Phase 1 as a whole. What we'll be doing next is to put the Phase 1.1, Phase 1.2 and Phase 1.1' together to show the overall pattern of moving during contact with the board, especially the transition points. 
 
 The analysis on motion below will be done primarily in three spaces. The first is $\left(\theta, {\dot{\theta}}^2\right)$ space. We'll be seeing it as the ***ENERGY SPACE***. The second is $\left(\theta,\dot{\theta}\right)$ space. It would be referred to as the ***PHASE SPACE***. Finally, we'll go back to $\left(t,\theta \right)$ space, or the ***REAL SPACE***.
 
-The three spaces can all be obtained from previous formulations of the motion equations. The spaces would help us deal with the transition of modes of motion.
+The three spaces can all be obtained from previous formulations of the motion equations. They would help us deal with the transition of modes of motion.
 
 So ***first***, we put the two curves $\dot{\theta}^2 = \Phi_1(\theta)$ and $\dot{\theta}^2 = \Phi _2 (\theta)$ together and see their intersection $\theta = \theta _c$ . Phase 1.1 would transform to Phase 1.2 at the point.
 
@@ -235,14 +235,14 @@ So ***first***, we put the two curves $\dot{\theta}^2 = \Phi_1(\theta)$ and $\do
 
 ***Finally***, we'll deal with the contact pressure $F_n$ . The point it reaches 0 , $\theta = \theta _t$, the chalk would swing up from the surface and surface contact is lost.
 
-#### 1&2. Sliding $\to$ Sticking & Sticking (back)$\to$ Sliding: : $\theta _c$ , $\theta _f$ and Phase 1.1'
+#### Transition analysis
 
 In this part, we'll mainly do the analysis by the $\left(\theta, {\dot{\theta}}^2\right)$ graph.
 
 First let's look at the transition from Phase 1.1 to Phase 1.2. The transition point is easy to find, what we need to do is to find the first intersection of $\Phi_1$ and $\Phi_2$ ( $>\theta_0$ ) and it would be $\theta _c$.
 [plot of $\Phi_1$ and $\Phi_2$ to be added]
 
-We can have from *Eq.2* (the equation for $y_c$) and *Eq.3* (the equation for $\theta$) that
+Now that we've dealt with the transition from Phase 1.1 to Phase 1.2, we are to find the transition from Phase 1.2 to Phase 1.1' .We can have from *Eq.2* (the equation for $y_c$) and *Eq.3* (the equation for $\theta$) that
 
 $$
 \begin{align}
@@ -303,7 +303,7 @@ In Phase 1, according to ***Eq.6***, the expression for $F_n$ is:
 $$
 \begin{align}
     F_n &= -ml \cdot ( \sin\theta\cdot\dot{\theta}^2-\cos\theta\cdot\ddot{\theta}) + F_0 \nonumber \\
-    &= -ml\cdot \left(\sin\theta\cdot\dot{\theta}^2-\cos\theta \cdot \frac{\mathrm{d}(\dot{\theta}^2)}{\mathrm{d}\theta} \right) + F_0
+    &= -ml\cdot \left(\sin\theta\cdot\dot{\theta}^2-\frac{1}{2}\cos\theta \cdot \frac{\mathrm{d}(\dot{\theta}^2)}{\mathrm{d}\theta} \right) + F_0
 \end{align}
 $$
 
@@ -313,3 +313,13 @@ $$
     F_n = - m l \cdot \left(\sin \theta \cdot \Phi - \cos \theta \cdot \frac{\mathrm{d}\Phi}{\mathrm{d}\theta} \right) + F_0
 \end{align}
 $$
+
+On one hand, we could plot a graph with this expression to see its zeros, where the contact must be lost. On the other hand, we could use the same method applied earlier to find the transition point $\theta _f$, with the parameter changing from $\mu$ to $F_n$. Detailed treatment is as follows.
+
+By simple transformation, ***Eq.24*** would give:
+$$
+\begin{align}
+    \frac{\mathrm{d} \dot{\theta}^2}{\mathrm{d}\theta} = 2\left(\frac{F_n - F_0}{ml} \sec \theta + \dot{\theta}^2 \cot \theta \right)
+\end{align}
+$$
+which can be used to plot the slope graph of the **ENERGY SPACE** and the **PHASE SPACE**.
