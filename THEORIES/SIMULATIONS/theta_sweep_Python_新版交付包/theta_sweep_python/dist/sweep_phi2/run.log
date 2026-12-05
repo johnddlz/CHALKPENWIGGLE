@@ -1,0 +1,8 @@
+inputs: {'startMode': 'phi2'}
+given -> skipped varying-value figures: ['09_w0_energy.png', '09_w0_phase.png', '06_summary.png', '07_difference.png', '20_crossings_w0.png']
+kR/I = 5500.0 s^-2 (kR = 0.0458333, I = 8.33333e-06) ; I/(m*l^2) = 0.3333
+theta_stop = 1.19029, theta0 = 1.24737, view = [1.1974, 1.6516]
+initial speed = 20.039008 rad/s, start mode = phi2
+intersections in view = 0
+mu_m=0.40, mu_s=0.60 (slope-field mu in [-mu_s,mu_s]) ; theta_c=n/a, theta_f=1.28289 (tangency=True), theta_+'=1.54157, dot(theta)|_tf=19.8156
+19 figures + params.json  ->  E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python_新版交付包\theta_sweep_python\dist\sweep_phi2
