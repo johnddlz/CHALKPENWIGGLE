@@ -1,8 +1,0 @@
-inputs: {'mu': 0.6, 'muS': 0.8, 'm': 0.01, 'F0': 0.25, 'startMode': 'phi2'}
-given -> skipped varying-value figures: ['02_mu_m_energy.png', '02_mu_m_phase.png', '03_F0_energy.png', '03_F0_phase.png', '09_w0_energy.png', '09_w0_phase.png', '06_summary.png', '07_difference.png', '20_crossings_w0.png']
-kR/I = 5500.0 s^-2 (kR = 0.0458333, I = 8.33333e-06) ; I/(m*l^2) = 0.3333
-theta_stop = 1.03038, theta0 = 1.11144, view = [1.0614, 1.6208]
-initial speed = 21.197362 rad/s, start mode = phi1prime
-intersections in view = 0
-mu_m=0.60, mu_s=0.80 (slope-field mu in [-mu_s,mu_s]) ; theta_c=n/a, theta_f=1.11144 (tangency=False), theta_+'=1.40361, dot(theta)|_tf=21.1974
-10 figures + params.json  ->  E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python_新版交付包\theta_sweep_python\dist\sweep_mu_0.6_muS_0.8_m_0.01_F0_0.25_phi2

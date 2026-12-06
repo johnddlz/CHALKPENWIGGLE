@@ -1,8 +1,0 @@
-inputs: (all defaults)
-given -> skipped varying-value figures: (none)
-kR/I = 5500.0 s^-2 (kR = 0.0458333, I = 8.33333e-06) ; I/(m*l^2) = 0.3333
-theta_stop = 1.19029, theta0 = 1.24737, view = [1.1974, 1.6516]
-initial speed = 20.000000 rad/s, start mode = auto
-intersections in view = 2
-mu_m=0.40, mu_s=0.60 (slope-field mu in [-mu_s,mu_s]) ; theta_c=1.25288, theta_f=1.28289 (tangency=True), theta_+'=1.54157, dot(theta)|_tf=19.8156
-27 figures + params.json  ->  E:\大学文件\竞赛\IYPTTOCUPTTOGPT\CHALKPENWIGGLE\THEORIES\SIMULATIONS\theta_sweep_Python_新版交付包\theta_sweep_python\dist\sweep_default

@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "ts_gui_backend.py", line 88, in run
-  File "theta_sweep.py", line 1536, in main
-  File "theta_sweep.py", line 770, in scan_groups
-  File "theta_sweep.py", line 330, in motionParts
-  File "theta_sweep.py", line 168, in solve
-ValueError: ODE integration failed: Required step size is less than spacing between numbers.
-运行失败: ValueError: ODE integration failed: Required step size is less than spacing between numbers.

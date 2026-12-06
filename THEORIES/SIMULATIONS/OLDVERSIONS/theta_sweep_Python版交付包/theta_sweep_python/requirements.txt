@@ -1,7 +1,0 @@
-# 运行图形界面与绘图所需的依赖 (Python 3.9+)
-# 免打包运行:  pip install -r requirements.txt
-# 生成 exe 时还需要:  pip install pyinstaller
-numpy>=1.24
-scipy>=1.10
-matplotlib>=3.7
-Pillow>=9.0
